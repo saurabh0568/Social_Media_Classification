@@ -80,11 +80,10 @@ A suggested project layout is:
 
 ```text
 social-media-content-classification/
-├── Experiment_9_Social_Media_Classification(1).ipynb
+├── Experiment_9_Social_Media_Classification.ipynb
 ├── README.md
 ├── data/
-│   └── Multiclass Social Media Dataset for Mental Health.zip
-└── best_social_media_emotion_classifier.joblib
+    └── Multiclass Social Media Dataset for Mental Health.zip
 ```
 
 The `data/` directory and saved model are created/added by the user when assembling the project. The notebook itself uses Google Colab's upload widget and extracts the uploaded ZIP into `/content/social_media_dataset`.
@@ -332,7 +331,7 @@ These are the notebook's recorded results, not a guarantee that a fresh run will
 
 ## 7. How to run the project
 
-### Option A – Google Colab (matches the notebook)
+### Google Colab (matches the notebook)
 
 1. Download the dataset ZIP from the [Mendeley Data Version 2 page](https://data.mendeley.com/datasets/rw57wvg6z2/2).
 2. Open the notebook in Google Colab.
@@ -343,29 +342,6 @@ These are the notebook's recorded results, not a guarantee that a fresh run will
 7. Run the final cells to generate example predictions and download `best_social_media_emotion_classifier.joblib`.
 
 The notebook imports `google.colab.files`, so its upload and download cells are designed for Google Colab.
-
-### Option B – Run the trained model for prediction
-
-After downloading the model artifact, place it in your working directory and load it with joblib:
-
-```python
-import joblib
-
-model = joblib.load("best_social_media_emotion_classifier.joblib")
-
-texts = [
-    "I feel happy and grateful today.",
-    "This situation makes me extremely angry."
-]
-
-predictions = model.predict(texts)
-
-for text, prediction in zip(texts, predictions):
-    print(f"Text: {text}")
-    print(f"Predicted emotion: {prediction}")
-```
-
-Use a compatible Python/scikit-learn environment when loading a joblib artifact. Scikit-learn does not guarantee that serialized estimators are portable across arbitrary library versions.
 
 ## 8. Limitations and responsible use
 
